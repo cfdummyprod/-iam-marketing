@@ -18,12 +18,12 @@ Then visit http://localhost:8000.
 |---|---|
 | `index.html` | Home page: preloader, hero, marquee, about, work, services, numbers, clients, testimonials, call to action, footer |
 | `project.html` | Case-study template. Fills itself from `js/content.js` using `project.html#<slug>` |
-| `css/style.css` | All styling. Colours, fonts and spacing are at the top under `:root` |
+| `css/style.css` | All styling. Brand yellow `--yellow` and black `--ink` are at the top under `:root`. Each section is yellow (`data-theme="light"`) or black (`data-theme="dark"`) |
 | `js/content.js` | The six projects: names, copy, results. Edit here to change the work list and case studies |
 | `js/main.js` | Every animation and interaction. Timings live in the `M` object at the top |
 | `vendor/` | GSAP 3.13 (ScrollTrigger, SplitText, Flip, CustomEase, Draggable, Inertia) and Lenis, stored locally |
 | `fonts/` | Unbounded (headlines), Zilla Slab (serif accents), Inter (body text), stored locally |
-| `assets/logo.png` | The original logo |
+| `assets/logo.png`, `assets/logo.svg` | The logo (PNG original and a traced SVG; the SVG paths are also inlined in both pages) |
 
 ## Adding or changing a project
 
@@ -36,4 +36,3 @@ placeholder art (styles `a1` to `a6`). To use a real photo, replace the `.w-art_
 - Email `hello@iammarketing.example`, address, social links, and the domain in the JSON-LD
 - Client names, testimonials and numbers (all sample copy)
 - The showreel card is an animated gradient. Swap `.reel` for a muted, looping `<video>`
-- The logo in the header and preloader is an SVG redrawn from the PNG. Drop in the official SVG for exact geometry

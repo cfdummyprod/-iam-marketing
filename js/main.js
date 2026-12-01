@@ -256,12 +256,10 @@
       const tl = gsap.timeline({ onComplete: () => { pl.classList.add("is-done"); lenis?.start(); } });
       tl.set(pl, { clipPath: "inset(0% 0% 0% 0% round 0px 0px 0px 0px)" })
         .to(count, { v: 100, duration: 2.1, ease: "power2.inOut", onUpdate: () => (countEl.textContent = String(Math.round(count.v)).padStart(3, "0")) }, 0)
-        .from(".pl-bg", { scaleX: 0, transformOrigin: "0% 50%", duration: 0.8, ease: M.ease }, 0)
-        .from(".pl-i rect", { scaleY: 0, transformOrigin: "50% 100%", duration: 0.6, stagger: 0.08, ease: M.out }, 0.55)
-        .from(".pl-panel", { scaleY: 0, transformOrigin: "50% 100%", duration: 0.7, ease: M.ease }, 0.7)
-        .from(".pl-tab", { scaleX: 0, transformOrigin: "0% 50%", duration: 0.7, ease: M.ease }, 1.0)
-        .from(".pl-am", { y: 60, opacity: 0, duration: 0.7, ease: M.out }, 1.35)
-        .fromTo(".pl-mk", { attr: { "letter-spacing": 40 }, opacity: 0 }, { attr: { "letter-spacing": 17.6 }, opacity: 1, duration: 0.8, ease: M.out }, 1.45)
+        .from(".pl-i", { y: -260, rotation: -12, opacity: 0, transformOrigin: "50% 100%", duration: 0.9, ease: "bounce.out" }, 0.15)
+        .from(".pl-a", { scale: 0, rotation: -90, transformOrigin: "50% 50%", duration: 0.9, ease: "back.out(1.7)" }, 0.55)
+        .from(".pl-m", { x: 260, opacity: 0, duration: 0.9, ease: M.out }, 0.8)
+        .from(".pl-mk", { opacity: 0, y: 24, duration: 0.7, ease: M.out }, 1.35)
         .to(pl, { clipPath: "inset(0% 0% 100% 0% round 0px 0px 0px 160px)", duration: 1, ease: M.ease }, 2.35)
         .call(resolve, null, 2.55);
     });
@@ -311,9 +309,9 @@
     if (reduce) { gsap.set(".manifesto__text", { clearProps: "all" }); return; }
 
     // Section colour flip
-    $$("main > section[data-theme]:not(.marquee)").forEach(sec => {
+    $$("main > section[data-theme]").forEach(sec => {
       ScrollTrigger.create({
-        trigger: sec, start: "top 55%", end: "bottom 55%",
+        trigger: sec, start: "top 40px", end: "bottom 40px",
         onToggle: s => s.isActive && body.classList.toggle("is-dark", sec.dataset.theme === "dark")
       });
     });
@@ -392,9 +390,9 @@
     if (footer && getComputedStyle(footer).position === "fixed") {
       const fStart = () => ScrollTrigger.maxScroll(window) - footer.offsetHeight;
       gsap.fromTo(".footer__inner", { yPercent: -25 }, { yPercent: 0, ease: "none", scrollTrigger: { start: fStart, end: "max", scrub: true, invalidateOnRefresh: true } });
-      gsap.from(".footer__brand span", { yPercent: 110, duration: 1.1, stagger: 0.1, ease: M.out, scrollTrigger: { start: () => fStart() + footer.offsetHeight * 0.5, invalidateOnRefresh: true } });
+      gsap.from(".footer__brand svg", { yPercent: 60, opacity: 0, duration: 1.1, ease: M.out, scrollTrigger: { start: () => fStart() + footer.offsetHeight * 0.4, invalidateOnRefresh: true } });
     } else if (footer) {
-      gsap.from(".footer__brand span", { yPercent: 110, duration: 1.1, stagger: 0.1, ease: M.out, scrollTrigger: { trigger: ".footer__brand", start: "top 95%" } });
+      gsap.from(".footer__brand svg", { yPercent: 60, opacity: 0, duration: 1.1, ease: M.out, scrollTrigger: { trigger: ".footer__brand", start: "top 95%" } });
     }
   }
 

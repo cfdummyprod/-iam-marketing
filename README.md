@@ -1,0 +1,39 @@
+# I am Marketing — website
+
+A static site: plain HTML, CSS and JavaScript. No build step needed.
+
+## Run it locally
+
+Open a terminal in this folder and start any static server:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then visit http://localhost:8000.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `index.html` | Home page: preloader, hero, marquee, about, work, services, numbers, clients, testimonials, call to action, footer |
+| `project.html` | Case-study template. Fills itself from `js/content.js` using `project.html#<slug>` |
+| `css/style.css` | All styling. Colours, fonts and spacing are at the top under `:root` |
+| `js/content.js` | The six projects: names, copy, results. Edit here to change the work list and case studies |
+| `js/main.js` | Every animation and interaction. Timings live in the `M` object at the top |
+| `vendor/` | GSAP 3.13 (ScrollTrigger, SplitText, Flip, CustomEase, Draggable, Inertia) and Lenis, stored locally |
+| `fonts/` | Unbounded (headlines), Zilla Slab (serif accents), Inter (body text), stored locally |
+| `assets/logo.png` | The original logo |
+
+## Adding or changing a project
+
+Copy one object in `js/content.js`, give it a unique `slug`, and change the text. Project images are currently
+placeholder art (styles `a1` to `a6`). To use a real photo, replace the `.w-art__inner` contents in
+`renderWork()` / `renderProject()` in `js/main.js` with an `<img>` that uses `object-fit: cover`.
+
+## Placeholders to replace before launch
+
+- Email `hello@iammarketing.example`, address, social links, and the domain in the JSON-LD
+- Client names, testimonials and numbers (all sample copy)
+- The showreel card is an animated gradient. Swap `.reel` for a muted, looping `<video>`
+- The logo in the header and preloader is an SVG redrawn from the PNG. Drop in the official SVG for exact geometry

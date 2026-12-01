@@ -165,6 +165,7 @@
     onUpdate(self) {
       vel.v = self.getVelocity(); vel.dir = self.direction;
       gsap.set(progress, { scaleX: self.progress });
+      header.classList.toggle("is-top", self.scroll() < 40);
       if (!menuOpen) gsap.to(header, { yPercent: self.direction === 1 && self.scroll() > 200 ? -110 : 0, duration: 0.5, ease: "power3.out", overwrite: "auto" });
     }
   });
@@ -304,7 +305,22 @@
       .from(".hero__eyebrow, .js-cs-cat", { opacity: 0, y: 16, duration: 0.8 }, 0.2)
       .from(".hero__services li, .js-cs-summary", { opacity: 0, y: 16, duration: 0.8, stagger: 0.06 }, 0.45)
       .from(".hero__media, .js-cs-meta > div", { y: 80, opacity: 0, duration: 1.2, stagger: 0.06, ease: M.out }, 0.3)
-      .from(".scroll-hint", { opacity: 0, duration: 1 }, 0.8);
+      .from(".scroll-hint", { opacity: 0, duration: 1 }, 0.8)
+      .from(".hero__sun-disc", { scale: 0, rotation: -120, duration: 1.4, ease: "back.out(1.4)" }, 0.1)
+      .from(".hero__sun-play", { scale: 0, opacity: 0, duration: 0.8, ease: "back.out(2)" }, 0.8);
+    heroSun();
+  }
+
+  /* Hero sun: slow float, mouse follow, scroll parallax */
+  function heroSun() {
+    const sun = $(".hero__sun");
+    if (!sun || reduce) return;
+    gsap.to(".hero__sun-disc", { y: -14, rotation: 6, duration: 3.2, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    gsap.to(sun, { yPercent: 28, rotation: 25, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    if (fine) {
+      const sx = gsap.quickTo(sun, "x", { duration: 1.2, ease: "power3" });
+      $(".hero").addEventListener("pointermove", e => sx((e.clientX / innerWidth - 0.5) * -40));
+    }
   }
 
   function scrollAnimations() {

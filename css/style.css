@@ -121,6 +121,7 @@ html.is-entering .transition { clip-path: inset(0% 0% 0% 0% round 0px 0px 0px 0p
 
 /* ---------- Header ---------- */
 .header { position: fixed; top: 0; left: 0; right: 0; z-index: 500; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px var(--gutter); color: var(--fg); background: var(--bg); transition: color .4s var(--ease), background-color .4s var(--ease); }
+.header.is-top { background: transparent; }
 .header__logo { width: 104px; color: currentColor; }
 .header__logo svg { width: 100%; height: auto; }
 .header__nav { display: flex; gap: clamp(20px, 3vw, 44px); }
@@ -137,7 +138,15 @@ html.is-entering .transition { clip-path: inset(0% 0% 0% 0% round 0px 0px 0px 0p
 .menu__foot { display: grid; gap: 12px; opacity: .7; }
 
 /* ---------- Hero ---------- */
-.hero { padding-top: clamp(130px, 18vh, 200px); position: relative; }
+.hero { padding-top: clamp(130px, 18vh, 200px); position: relative; overflow: hidden; }
+.hero__content { position: relative; z-index: 1; }
+/* Yellow "sun": the logo's round a + play button, half off the right edge */
+.hero__sun { position: absolute; z-index: 0; top: clamp(70px, 9vh, 110px); right: calc(-1 * clamp(80px, 11vw, 200px)); width: clamp(300px, 44vw, 700px); aspect-ratio: 1; pointer-events: none; will-change: transform; }
+.hero__sun-disc { width: 100%; height: 100%; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; }
+.hero__sun-play { width: 26%; color: var(--ink); transform: translateX(-12%); }
+@media (max-width: 700px) {
+  .hero__sun { top: 24px; right: -36vw; width: 74vw; }
+}
 .hero__eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: clamp(24px, 4vw, 48px); }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 1.5px var(--ink); animation: pulse 1.8s infinite; }
 @keyframes pulse { 50% { opacity: .25; } }
@@ -145,7 +154,7 @@ html.is-entering .transition { clip-path: inset(0% 0% 0% 0% round 0px 0px 0px 0p
 .hero__title .line { display: block; }
 .hero__title .serif { font-size: 1.12em; line-height: .8; padding: 0 .06em; background: linear-gradient(transparent 55%, var(--yellow) 55% 90%, transparent 90%); }
 .hero__services { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: clamp(28px, 4vw, 56px); opacity: .75; }
-.hero__media-wrap { padding: clamp(48px, 7vw, 100px) var(--gutter) 0; }
+.hero__media-wrap { position: relative; z-index: 1; padding: clamp(48px, 7vw, 100px) var(--gutter) clamp(40px, 6vw, 88px); background: linear-gradient(transparent 52%, var(--yellow) 52%); }
 .hero__media { position: relative; height: min(82vh, 56vw); min-height: 320px; overflow: hidden; background: var(--ink); color: var(--yellow); transform-origin: 50% 0; will-change: transform; }
 .hero__media-caption { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: flex-end; padding: clamp(20px, 3vw, 40px); }
 .hero__media-caption .display { font-size: clamp(2.2rem, 8vw, 8rem); }
@@ -162,7 +171,7 @@ html.is-entering .transition { clip-path: inset(0% 0% 0% 0% round 0px 0px 0px 0p
 @media (max-width: 700px) { .scroll-hint { display: none; } }
 
 /* ---------- Marquee ---------- */
-.marquee { background: var(--ink); color: var(--paper); padding: clamp(28px, 4vw, 56px) 0; overflow: hidden; margin-top: var(--section); }
+.marquee { background: var(--ink); color: var(--paper); padding: clamp(28px, 4vw, 56px) 0; overflow: hidden; }
 .marquee__row { display: flex; white-space: nowrap; width: max-content; }
 .marquee__track { font-size: clamp(3rem, 9vw, 9.5rem); padding-right: .3em; }
 .marquee__track b { font-size: .45em; vertical-align: middle; color: var(--yellow); margin: 0 .3em; }

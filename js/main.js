@@ -127,6 +127,8 @@
     gsap.set([dot, ring], { x: innerWidth / 2, y: innerHeight / 2 });
     addEventListener("pointermove", e => { dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); });
     document.addEventListener("pointerover", e => {
+      const zone = e.target.closest("[data-cursor-theme], [data-theme]");
+      if (zone) cursor.dataset.on = zone.dataset.cursorTheme || zone.dataset.theme;
       const lab = e.target.closest("[data-cursor]");
       const link = e.target.closest("a, button, input, label");
       cursor.classList.toggle("is-label", !!lab);
@@ -312,7 +314,7 @@
     $$("main > section[data-theme]").forEach(sec => {
       ScrollTrigger.create({
         trigger: sec, start: "top 40px", end: "bottom 40px",
-        onToggle: s => s.isActive && body.classList.toggle("is-dark", sec.dataset.theme === "dark")
+        onToggle: s => s.isActive && body.setAttribute("data-theme", sec.dataset.theme)
       });
     });
 

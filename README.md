@@ -18,7 +18,7 @@ Then visit http://localhost:8000.
 |---|---|
 | `index.html` | Home page: preloader, hero, marquee, about, work, services, numbers, clients, testimonials, call to action, footer |
 | `project.html` | Case-study template. Fills itself from `js/content.js` using `project.html#<slug>` |
-| `css/style.css` | All styling. Brand yellow `--yellow` and black `--ink` are at the top under `:root`. Each section is yellow (`data-theme="light"`) or black (`data-theme="dark"`) |
+| `css/style.css` | All styling. Brand yellow `--yellow` and black `--ink` are at the top under `:root`. Each section is white (`data-theme="white"`), yellow (`data-theme="light"`) or black (`data-theme="dark"`) |
 | `js/content.js` | The six projects: names, copy, results. Edit here to change the work list and case studies |
 | `js/main.js` | Every animation and interaction. Timings live in the `M` object at the top |
 | `vendor/` | GSAP 3.13 (ScrollTrigger, SplitText, Flip, CustomEase, Draggable, Inertia) and Lenis, stored locally |

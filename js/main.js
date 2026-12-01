@@ -111,6 +111,8 @@
   /* ---------- Footer curtain ---------- */
   const page = $(".page"), footer = $(".footer");
   const sizeCurtain = () => {
+    // Pin the footer behind the page only when it fits on screen.
+    footer.classList.toggle("is-static", footer.offsetHeight > innerHeight * 0.9);
     const fixed = getComputedStyle(footer).position === "fixed";
     page.style.marginBottom = fixed ? footer.offsetHeight + "px" : "0px";
     ScrollTrigger.refresh();
@@ -408,9 +410,9 @@
     if (footer && getComputedStyle(footer).position === "fixed") {
       const fStart = () => ScrollTrigger.maxScroll(window) - footer.offsetHeight;
       gsap.fromTo(".footer__inner", { yPercent: -25 }, { yPercent: 0, ease: "none", scrollTrigger: { start: fStart, end: "max", scrub: true, invalidateOnRefresh: true } });
-      gsap.from(".footer__brand svg", { yPercent: 60, opacity: 0, duration: 1.1, ease: M.out, scrollTrigger: { start: () => fStart() + footer.offsetHeight * 0.4, invalidateOnRefresh: true } });
+      gsap.from(".f-col", { y: 40, opacity: 0, duration: 0.9, stagger: 0.1, ease: M.out, scrollTrigger: { start: () => fStart() + footer.offsetHeight * 0.3, invalidateOnRefresh: true } });
     } else if (footer) {
-      gsap.from(".footer__brand svg", { yPercent: 60, opacity: 0, duration: 1.1, ease: M.out, scrollTrigger: { trigger: ".footer__brand", start: "top 95%" } });
+      gsap.from(".f-col", { y: 40, opacity: 0, duration: 0.9, stagger: 0.1, ease: M.out, scrollTrigger: { trigger: ".footer", start: "top 90%" } });
     }
   }
 
@@ -513,7 +515,7 @@
       onDrag: update, onThrowUpdate: update, onPress() { gsap.to(track.children, { scale: 0.97, duration: 0.4 }); },
       onRelease() { gsap.to(track.children, { scale: 1, duration: 0.6, ease: "elastic.out(1, 0.5)" }); }
     });
-    addEventListener("resize", () => { d.applyBounds(bounds()); update(); });
+    addEventListener("resize", () => { d.applyBounds(bounds()); update(); sizeCurtain(); });
     if (!reduce) gsap.from(track.children, { x: 120, opacity: 0, duration: 1.2, stagger: 0.08, ease: M.out, scrollTrigger: { trigger: vp, start: "top 85%" } });
   }
 

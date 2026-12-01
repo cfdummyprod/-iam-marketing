@@ -105,17 +105,37 @@
   <!-- FOOTER (curtain reveal) -->
   <footer class="footer" data-theme="dark">
     <div class="footer__inner container">
-      <div class="footer__cols">
-        <div><p class="label muted">Sitemap</p><a class="roll" href="index.html#work">Work</a><a class="roll" href="index.html#services">Services</a><a class="roll" href="index.html#about">About</a><a class="roll" href="index.html#contact">Contact</a></div>
-        <div><p class="label muted">Socials</p><a class="roll" href="#">Instagram</a><a class="roll" href="#">LinkedIn</a><a class="roll" href="#">Behance</a><a class="roll" href="#">X / Twitter</a></div>
-        <div><p class="label muted">Say hello</p><button class="footer__email js-copy" data-copy="hello@iammarketing.example">hello@iammarketing.example</button><p>Lower Parel, Mumbai<br>Maharashtra 400013</p></div>
-        <form class="footer__news" onsubmit="event.preventDefault(); this.classList.add('is-sent');">
-          <label class="label muted" for="news">Newsletter</label>
-          <div class="footer__news-row"><input id="news" type="email" placeholder="your@email.com" required><button class="label" type="submit">Join →</button></div>
-          <p class="footer__news-ok label">You’re in. ✓</p>
-        </form>
+      <div class="footer__grid">
+        <div class="f-col f-brand">
+          <a class="f-logo" href="index.html" aria-label="I am Marketing — home"><svg viewBox="0 0 1040 625"><use href="#logo"/></svg></a>
+          <p class="f-tagline">Strategy, brand and performance marketing that gets remembered.</p>
+          <a class="f-cta" href="index.html#contact"><span class="roll">Start a project</span><span aria-hidden="true">→</span></a>
+        </div>
+        <nav class="f-col" aria-label="Footer">
+          <p class="label f-head">Explore</p>
+          <a class="roll" href="index.html#work">Work</a>
+          <a class="roll" href="index.html#services">Services</a>
+          <a class="roll" href="index.html#about">About</a>
+          <a class="roll" href="index.html#contact">Contact</a>
+        </nav>
+        <div class="f-col">
+          <p class="label f-head">Contact</p>
+          <button class="f-email js-copy" data-copy="hello@iammarketing.example">hello@iammarketing.example</button>
+          <a class="roll" href="tel:+919876543210">+91 98765 43210</a>
+          <p class="f-muted">Lower Parel, Mumbai<br>Maharashtra 400013</p>
+        </div>
+        <div class="f-col">
+          <p class="label f-head">Follow</p>
+          <div class="f-social">
+            <a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="LinkedIn">IN</a><a href="#" aria-label="Behance">BE</a><a href="#" aria-label="X / Twitter">X</a>
+          </div>
+          <form class="f-news" onsubmit="event.preventDefault(); this.classList.add('is-sent');">
+            <label class="f-muted" for="news">Monthly ideas, no spam.</label>
+            <div class="f-news__row"><input id="news" type="email" placeholder="your@email.com" required><button class="label" type="submit">Join</button></div>
+            <p class="f-news__ok label">You’re in ✓</p>
+          </form>
+        </div>
       </div>
-      <div class="footer__brand" aria-hidden="true"><svg viewBox="0 0 1040 625"><use href="#logo"/></svg></div>
       <div class="footer__bottom label">
         <span>© 2026 I am Marketing</span>
         <span>Mumbai — <span class="js-time">00:00</span></span>

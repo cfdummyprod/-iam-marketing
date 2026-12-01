@@ -34,5 +34,5 @@ placeholder art (styles `a1` to `a6`). To use a real photo, replace the `.w-art_
 ## Placeholders to replace before launch
 
 - Email `hello@iammarketing.example`, phone `+91 98765 43210`, address, social links, and the domain in the JSON-LD
-- Client names, testimonials and numbers (all sample copy)
+- Numbers and the "Trusted by" brands come from surjithkumar.live. Testimonials and the six work projects in `js/content.js` are still sample copy
 - The showreel card is an animated gradient. Swap `.reel` for a muted, looping `<video>`

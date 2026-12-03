@@ -1,0 +1,109 @@
+/* =========================================================
+   I am Marketing — Coming soon
+   ========================================================= */
+@font-face { font-family: "Unbounded"; src: url(../fonts/unbounded-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Unbounded"; src: url(../fonts/unbounded-latin-800-normal.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Zilla Slab"; src: url(../fonts/zilla-slab-latin-700-italic.woff2) format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(../fonts/inter-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(../fonts/inter-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  --ink: #0A0A0A;
+  --yellow: #FFEE00;      /* from the logo */
+  --white: #FFFFFF;
+  --line: rgba(10,10,10,.14);
+  --f-display: "Unbounded", "Arial Black", sans-serif;
+  --f-serif: "Zilla Slab", Georgia, serif;
+  --f-body: "Inter", system-ui, sans-serif;
+  --gutter: clamp(16px, 4vw, 48px);
+  --ease: cubic-bezier(.76,0,.24,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--white); color: var(--ink); font: 400 17px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+p, h1 { margin: 0; }
+::selection { background: var(--yellow); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+
+.label { font: 600 11px/1.4 var(--f-display); letter-spacing: .32em; text-transform: uppercase; }
+.serif { font-family: var(--f-serif); font-style: italic; font-weight: 700; letter-spacing: -.01em; }
+
+.cs { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; position: relative; overflow: hidden; }
+
+/* Top bar */
+.bar { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px var(--gutter); }
+.bar__logo { width: clamp(96px, 9vw, 124px); }
+.bar__logo svg { display: block; width: 100%; height: auto; overflow: visible; }
+.bar__right { display: flex; align-items: center; gap: clamp(16px, 3vw, 36px); }
+.bar__time { opacity: .7; }
+@media (max-width: 640px) { .bar__time { display: none; } }
+
+/* Buttons */
+.btn { position: relative; display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 8px 24px 8px 8px; background: var(--ink); color: var(--yellow); font: 600 12px/1 var(--f-display); letter-spacing: .2em; text-transform: uppercase; overflow: hidden; isolation: isolate; transition: color .4s var(--ease); white-space: nowrap; }
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--yellow); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .5s var(--ease); }
+.btn:hover { color: var(--ink); }
+.btn:hover::before { transform: scaleY(1); }
+.btn--line { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+
+/* Yellow sun with the logo's play button */
+.sun { position: absolute; z-index: 0; top: clamp(60px, 10vh, 120px); right: calc(-1 * clamp(90px, 12vw, 220px)); width: clamp(320px, 48vw, 760px); aspect-ratio: 1; pointer-events: none; }
+.sun__disc { width: 100%; height: 100%; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; }
+.sun__play { width: 24%; transform: translateX(-14%); color: var(--ink); }
+.sun__ring { position: absolute; inset: -6%; border: 1.5px dashed rgba(10,10,10,.25); border-radius: 50%; }
+@media (max-width: 760px) { .sun { top: 70px; right: -38vw; width: 82vw; } }
+
+/* Main content */
+.main { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; gap: clamp(16px, 2.6vh, 30px); padding: clamp(12px, 3vh, 48px) var(--gutter) clamp(28px, 5vh, 64px); max-width: 1180px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 12px; align-self: flex-start; background: var(--yellow); padding: 9px 16px 8px; border-radius: 6px 18px 6px 6px; }
+.eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); animation: pulse 1.6s infinite; }
+@keyframes pulse { 50% { opacity: .2; } }
+.title { font: 800 clamp(2.5rem, min(7.6vw, 11.5vh), 8.4rem)/.92 var(--f-display); letter-spacing: -.04em; text-wrap: balance; }
+.title .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.title .w > span { display: inline-block; }
+.title .serif { font-size: 1.1em; padding: 0 .06em; background: linear-gradient(transparent 56%, var(--yellow) 56% 90%, transparent 90%); }
+.lede { max-width: 52ch; font-size: clamp(1rem, 1.3vw, 1.15rem); opacity: .78; }
+
+/* Notify form */
+.notify { display: flex; flex-wrap: wrap; gap: 12px; max-width: 560px; }
+.notify__field { flex: 1 1 260px; display: flex; align-items: center; border: 1.5px solid var(--ink); border-radius: 8px 24px 8px 8px; background: var(--white); padding: 0 18px; transition: box-shadow .3s; }
+.notify__field:focus-within { box-shadow: 6px 6px 0 var(--yellow); }
+.notify input { flex: 1; min-width: 0; border: 0; background: none; font: 500 1rem var(--f-body); padding: 15px 0; color: var(--ink); }
+.notify input:focus { outline: none; }
+.notify__msg { flex-basis: 100%; min-height: 1.4em; font-size: .95rem; }
+.notify.is-sent .notify__field, .notify.is-sent .btn { display: none; }
+.notify.is-sent .notify__msg { font: 600 1rem var(--f-display); letter-spacing: -.01em; }
+.notify__msg.is-error { color: #B00020; }
+
+/* Optional countdown (shown only when a launch date is set) */
+.count { display: flex; gap: 10px; flex-wrap: wrap; }
+.count[hidden] { display: none; }
+.count__box { min-width: 84px; padding: 12px 14px 10px; border: 1.5px solid var(--ink); border-radius: 8px 20px 8px 8px; background: var(--white); text-align: center; }
+.count__n { display: block; font: 800 clamp(1.6rem, 3vw, 2.4rem)/1 var(--f-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.count__box .label { font-size: 9px; letter-spacing: .24em; opacity: .7; }
+
+/* Proof chips */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { display: inline-flex; align-items: baseline; gap: 8px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 99px; background: rgba(255,255,255,.85); backdrop-filter: blur(6px); }
+.chip b { font: 800 1.05rem var(--f-display); letter-spacing: -.02em; }
+.chip span { font-size: .85rem; opacity: .7; }
+
+/* Bottom: marquee + footer */
+.bottom { position: relative; z-index: 2; min-width: 0; background: var(--ink); color: var(--yellow); }
+.marquee { overflow: hidden; padding: clamp(10px, 1.6vh, 16px) 0; border-bottom: 1px solid rgba(255,238,0,.18); }
+.marquee__row { display: flex; width: max-content; }
+.marquee__track { font: 800 clamp(1.3rem, min(3vw, 4.4vh), 2.6rem)/1 var(--f-display); letter-spacing: -.03em; white-space: nowrap; padding-right: .4em; }
+.marquee__track b { color: var(--white); font-size: .6em; vertical-align: middle; margin: 0 .5em; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding: 16px var(--gutter); color: #EDEDE8; }
+.foot a, .foot button { transition: color .3s; }
+.foot a:hover, .foot button:hover { color: var(--yellow); }
+.foot__links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.foot__email { border-bottom: 1px solid currentColor; }
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 10; transform: translate(-50%, 200%); background: var(--yellow); color: var(--ink); padding: 12px 20px; border-radius: 8px 24px 8px 8px; transition: transform .5s var(--ease); }
+.toast.is-on { transform: translate(-50%, 0); }
+
+/* No-JS / reduced motion: everything visible, nothing moves */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}

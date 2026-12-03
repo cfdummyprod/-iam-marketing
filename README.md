@@ -1,38 +1,46 @@
-# I am Marketing — website
+# I am Marketing — Coming soon page (`coming-soon` branch)
 
-A static site: plain HTML, CSS and JavaScript. No build step needed.
+A single "Coming soon" page to put live while the full website is finished.
+The full site lives on the `main` branch.
+
+## What's in this branch
+
+| File | What it is |
+|---|---|
+| `index.html` | The coming-soon page |
+| `css/coming-soon.css` | Its styles (brand yellow `--yellow`, black `--ink`) |
+| `js/coming-soon.js` | Animations, notify form, optional countdown, clock |
+| `vendor/gsap.min.js` | GSAP 3.13 for the animations |
+| `fonts/`, `assets/` | Fonts and the logo |
+
+## Settings (top of `js/coming-soon.js`)
+
+```js
+const CONFIG = {
+  launch: "",        // e.g. "2027-01-15T10:00:00+05:30" shows a countdown; "" hides it
+  formEndpoint: ""   // a Formspree / Getform / Basin URL to collect emails
+};
+```
+
+Without a `formEndpoint` the notify form shows the thank-you message but **does not save the email anywhere**.
+Create a free form on a service such as Formspree, paste its endpoint URL here, and sign-ups will arrive in your inbox.
+
+Also replace before going live: `hello@iammarketing.example` (header button and footer) and the social links in the footer.
+
+## Putting it live
+
+The page is plain HTML, so any static host works. Deploy **this branch**:
+
+- **GitHub Pages:** Settings → Pages → Deploy from a branch → `coming-soon` / root.
+- **Netlify / Vercel / Cloudflare Pages:** connect the repository and set the production branch to `coming-soon`. No build command, publish directory `/`.
+- **cPanel / FTP:** download this branch as a ZIP and upload the files to `public_html`.
+
+When the full site is ready, switch the deployed branch to `main`.
 
 ## Run it locally
-
-Open a terminal in this folder and start any static server:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then visit http://localhost:8000.
-
-## Files
-
-| File | What it is |
-|---|---|
-| `index.html` | Home page: preloader, hero, marquee, about, work, services, numbers, clients, testimonials, call to action, footer |
-| `project.html` | Case-study template. Fills itself from `js/content.js` using `project.html#<slug>` |
-| `css/style.css` | All styling. Brand yellow `--yellow` and black `--ink` are at the top under `:root`. Each section is white (`data-theme="white"`), yellow (`data-theme="light"`) or black (`data-theme="dark"`) |
-| `js/content.js` | The six projects: names, copy, results. Edit here to change the work list and case studies |
-| `js/main.js` | Every animation and interaction. Timings live in the `M` object at the top |
-| `vendor/` | GSAP 3.13 (ScrollTrigger, SplitText, Flip, CustomEase, Draggable, Inertia) and Lenis, stored locally |
-| `fonts/` | Unbounded (headlines), Zilla Slab (serif accents), Inter (body text), stored locally |
-| `assets/logo.png`, `assets/logo.svg` | The logo (PNG original and a traced SVG; the SVG paths are also inlined in both pages) |
-
-## Adding or changing a project
-
-Copy one object in `js/content.js`, give it a unique `slug`, and change the text. Project images are currently
-placeholder art (styles `a1` to `a6`). To use a real photo, replace the `.w-art__inner` contents in
-`renderWork()` / `renderProject()` in `js/main.js` with an `<img>` that uses `object-fit: cover`.
-
-## Placeholders to replace before launch
-
-- Email `hello@iammarketing.example`, phone `+91 98765 43210`, address, social links, and the domain in the JSON-LD
-- Numbers and the "Trusted by" brands come from surjithkumar.live. Testimonials and the six work projects in `js/content.js` are still sample copy
-- The showreel card is an animated gradient. Swap `.reel` for a muted, looping `<video>`
+Then open http://localhost:8000.

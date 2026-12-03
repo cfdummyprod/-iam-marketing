@@ -31,8 +31,11 @@ Copy one object in `js/content.js`, give it a unique `slug`, and change the text
 placeholder art (styles `a1` to `a6`). To use a real photo, replace the `.w-art__inner` contents in
 `renderWork()` / `renderProject()` in `js/main.js` with an `<img>` that uses `object-fit: cover`.
 
-## Placeholders to replace before launch
+## Contact details
 
-- Email `hello@iammarketing.example`, phone `+91 98765 43210`, address, social links, and the domain in the JSON-LD
+Email `contact@iammarketing.in`; social links (Instagram, Facebook, X, LinkedIn, YouTube) are in the footer and mobile menu of `index.html` and `project.html`.
+
+## Still sample content
+
 - Numbers and the "Trusted by" brands come from surjithkumar.live. Testimonials and the six work projects in `js/content.js` are still sample copy
 - The showreel card is an animated gradient. Swap `.reel` for a muted, looping `<video>`

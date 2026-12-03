@@ -9,7 +9,7 @@ The full site lives on the `main` branch.
 |---|---|
 | `index.html` | The coming-soon page |
 | `css/coming-soon.css` | Its styles (brand yellow `--yellow`, black `--ink`) |
-| `js/coming-soon.js` | Animations, notify form, optional countdown, clock |
+| `js/coming-soon.js` | Animations, copy-email button, optional countdown, clock |
 | `vendor/gsap.min.js` | GSAP 3.13 for the animations |
 | `fonts/`, `assets/` | Fonts and the logo |
 
@@ -17,15 +17,11 @@ The full site lives on the `main` branch.
 
 ```js
 const CONFIG = {
-  launch: "",        // e.g. "2027-01-15T10:00:00+05:30" shows a countdown; "" hides it
-  formEndpoint: ""   // a Formspree / Getform / Basin URL to collect emails
+  launch: ""   // e.g. "2027-01-15T10:00:00+05:30" shows a countdown; "" hides it
 };
 ```
 
-Without a `formEndpoint` the notify form shows the thank-you message but **does not save the email anywhere**.
-Create a free form on a service such as Formspree, paste its endpoint URL here, and sign-ups will arrive in your inbox.
-
-Also replace before going live: `hello@iammarketing.example` (header button and footer) and the social links in the footer.
+Contact email: `contact@iammarketing.in`. Social links: Instagram, Facebook, X, LinkedIn and YouTube (in `index.html`).
 
 ## Putting it live
 

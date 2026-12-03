@@ -8,11 +8,7 @@
   const CONFIG = {
     // Launch date for the countdown, e.g. "2027-01-15T10:00:00+05:30".
     // Leave empty ("") to hide the countdown.
-    launch: "",
-    // Where the notify form sends emails. Paste a form endpoint from a
-    // service such as Formspree, Getform or Basin. Leave empty to only show
-    // the thank-you message (no email is stored).
-    formEndpoint: ""
+    launch: ""
   };
 
   const $ = (s, c = document) => c.querySelector(s);
@@ -42,34 +38,6 @@
       $(".js-m").textContent = pad(m); $(".js-s").textContent = pad(s);
     };
     draw(); setInterval(draw, 1000);
-  }
-
-  /* ---------- Notify form ---------- */
-  const form = $(".notify");
-  if (form) {
-    const msg = $(".notify__msg", form);
-    form.addEventListener("submit", async e => {
-      e.preventDefault();
-      const email = $("input", form).value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        msg.textContent = "Please enter a valid email address.";
-        msg.classList.add("is-error");
-        return;
-      }
-      msg.classList.remove("is-error");
-      if (CONFIG.formEndpoint) {
-        try {
-          const res = await fetch(CONFIG.formEndpoint, { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify({ email }) });
-          if (!res.ok) throw new Error(res.status);
-        } catch (err) {
-          msg.textContent = "That didn't go through. Please try again, or email us directly.";
-          msg.classList.add("is-error");
-          return;
-        }
-      }
-      form.classList.add("is-sent");
-      msg.textContent = "You're on the list. We'll email you on launch day.";
-    });
   }
 
   /* ---------- Copy email ---------- */
@@ -105,7 +73,7 @@
     .from(".sun__play", { scale: 0, opacity: 0, duration: 0.8, ease: "back.out(2)" }, 0.9)
     .from(".eyebrow", { y: 20, opacity: 0, duration: 0.8 }, 0.5)
     .from(".title .w > span", { yPercent: 115, duration: 1.2, stagger: 0.07 }, 0.55)
-    .from(".lede, .notify, .count:not([hidden]), .chip", { y: 24, opacity: 0, duration: 0.9, stagger: 0.07 }, 1.0)
+    .from(".lede, .reach > *, .count:not([hidden]), .chip", { y: 24, opacity: 0, duration: 0.9, stagger: 0.07 }, 1.0)
     .from(".bottom", { yPercent: 100, duration: 1, ease: "power4.out" }, 0.8);
 
   // Sun: slow float, ring spin, gentle mouse follow

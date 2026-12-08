@@ -425,50 +425,82 @@
   /* =======================================================
      4. Motion (skipped entirely for reduced motion)
      ======================================================= */
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const vel = { v: 0 };
+  ScrollTrigger.create({ start: 0, end: "max", onUpdate: self => (vel.v = self.getVelocity()) });
+
   function heroIntro() {
     gsap.set(".hero, .cs-hero", { visibility: "visible" });
-    if (reduce) return;
     const title = $(".hero__title, .js-cs-title");
+    const mark = $(".hero__title .serif");
+    if (reduce) {
+      // Gentle fades only: nothing moves
+      gsap.from([title, ".hero__eyebrow", ".hero__lede", ".hero__ctas", ".hero__sun", ".js-cs-cat", ".js-cs-summary", ".cs-cover"].filter(x => x && (typeof x !== "string" || $(x))), { opacity: 0, duration: 0.8, stagger: 0.08 });
+      return;
+    }
     const tl = gsap.timeline();
     if (title) {
       const split = SplitText.create(title, { type: "lines", mask: "lines" });
       tl.from(split.lines, { yPercent: 110, duration: M.reveal, stagger: M.stagger, ease: M.out }, 0);
     }
+    if (mark) tl.fromTo(mark, { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: 0.9, ease: M.ease }, 0.75);
     tl.from(".hero__eyebrow, .js-cs-cat, .cs-back", { opacity: 0, y: 14, duration: 0.7 }, 0.15)
-      .from(".hero__lede, .js-cs-summary", { opacity: 0, y: 18, duration: 0.8 }, 0.35)
-      .from(".hero__ctas .btn, .js-cs-meta > div", { opacity: 0, y: 18, duration: 0.8, stagger: 0.07 }, 0.45)
-      .from(".proof > *, .cs-cover", { opacity: 0, y: 24, duration: 0.9, stagger: 0.06, ease: M.out }, 0.55)
-      .from(".hero__sun-disc", { scale: 0, rotation: -90, duration: 1.2, ease: "back.out(1.3)" }, 0.05);
+      .from(".hero__lede, .js-cs-summary", { opacity: 0, y: 18, duration: 0.8 }, 0.4)
+      .from(".hero__ctas .btn, .js-cs-meta > div", { opacity: 0, y: 18, duration: 0.8, stagger: 0.07 }, 0.5)
+      .from(".cs-cover", { clipPath: "inset(100% 0% 0% 0%)", duration: 1.2, ease: M.out }, 0.4)
+      .from(".hero__sun-disc", { scale: 0, rotation: -120, duration: 1.3, ease: "back.out(1.3)" }, 0.35)
+      .from(".hero__sun-mark", { scale: 0.4, opacity: 0, duration: 0.8, ease: "back.out(2)" }, 0.9);
     const sun = $(".hero__sun");
-    if (sun) gsap.to(sun, { yPercent: 18, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    if (sun) {
+      gsap.to(".hero__sun-disc", { y: -12, duration: 3, ease: "sine.inOut", yoyo: true, repeat: -1 });
+      gsap.to(sun, { yPercent: 22, rotation: 12, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+      if (fine) {
+        const sx = gsap.quickTo(sun, "x", { duration: 1.2, ease: "power3" });
+        $(".hero").addEventListener("pointermove", e => sx((e.clientX / innerWidth - 0.5) * -36));
+      }
+    }
   }
 
   function scrollAnimations() {
-    if (reduce) return;
+    // Reduced motion: fades only. Otherwise: fades + movement.
+    const Y = reduce ? 0 : 36;
     $$(".js-split").forEach(h => {
+      if (reduce) return gsap.from(h, { opacity: 0, duration: 0.8, scrollTrigger: { trigger: h, start: "top 88%" } });
       const s = SplitText.create(h, { type: "lines", mask: "lines" });
       gsap.from(s.lines, { yPercent: 110, duration: M.reveal, stagger: M.stagger, ease: M.out, scrollTrigger: { trigger: h, start: "top 88%" } });
     });
-    const fade = (sel, opts = {}) => $$(sel).forEach(el =>
-      gsap.from(el, { opacity: 0, y: 28, duration: 0.9, ease: "power3.out", ...opts, scrollTrigger: { trigger: el, start: "top 92%" } }));
-    fade(".section-head__aside, .band, .about__copy, .contact__panel, .cs-block, .cs-images img");
+    $$(".section-head__aside, .band, .about__copy, .contact__panel, .contact__lede, .contact__direct, .cs-block, .section-head .label, .section-head .link-arrow").forEach(el =>
+      gsap.from(el, { opacity: 0, y: Y * 0.7, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 92%" } }));
     const batch = (sel, opts = {}) => ScrollTrigger.batch(sel, {
       start: "top 92%", once: true,
-      onEnter: els => gsap.fromTo(els, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: M.out, overwrite: true, ...opts })
+      onEnter: els => gsap.fromTo(els, { opacity: 0, y: Y }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: M.out, overwrite: "auto", ...opts })
     });
-    batch(".card"); batch(".service"); batch(".step"); batch(".member"); batch(".clients__grid li", { duration: 0.6, stagger: 0.04 }); batch(".stat");
+    batch(".card"); batch(".service"); batch(".step"); batch(".member"); batch(".clients__grid li", { duration: 0.6, stagger: 0.04 }); batch(".stat"); batch(".t-card", { stagger: 0.07 });
 
-    // Counters: real values are in the HTML; this only replays them from zero once visible
+    // Counters (real values stay in the HTML; this replays them once visible)
     $$(".js-counter").forEach(el => {
       const to = parseFloat(el.dataset.to), dec = +el.dataset.dec || 0;
       ScrollTrigger.create({ trigger: el, start: "top 92%", once: true, onEnter: () => {
         const o = { v: 0 };
-        gsap.to(o, { v: to, duration: 1.6, ease: "power2.out", onUpdate: () => (el.textContent = o.v.toFixed(dec)), onComplete: () => (el.textContent = to.toFixed(dec)) });
+        gsap.to(o, { v: to, duration: 1.8, ease: "power2.out", onUpdate: () => (el.textContent = o.v.toFixed(dec)), onComplete: () => (el.textContent = to.toFixed(dec)) });
       } });
     });
+    if (reduce) return;
 
-    // Testimonial cards slide in
-    gsap.from(".t-card", { x: 80, opacity: 0, duration: 1, stagger: 0.07, ease: M.out, scrollTrigger: { trigger: ".t-viewport", start: "top 88%" } });
+    // Yellow accent bars on the stats draw in
+    $$(".stat").forEach((st, i) => gsap.fromTo(st, { "--bar-w": "0px" }, { "--bar-w": "48px", duration: 0.9, delay: (i % 4) * 0.1, ease: M.ease, scrollTrigger: { trigger: st, start: "top 90%" } }));
+
+    // Image covers: wipe up and settle
+    $$(".card__media, .cs-images img, .member img").forEach(m => {
+      gsap.fromTo(m, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: M.out, scrollTrigger: { trigger: m, start: "top 90%" } });
+      const img = m.tagName === "IMG" ? null : $("img", m);
+      if (img) gsap.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.6, ease: M.out, scrollTrigger: { trigger: m, start: "top 90%" } });
+    });
+
+    // Step numbers rise, contact headline grows as it arrives
+    $$(".step__n").forEach(n => gsap.from(n, { yPercent: 60, opacity: 0, duration: 1, ease: M.out, scrollTrigger: { trigger: n, start: "top 90%" } }));
+    const ct = $(".contact__title");
+    if (ct) gsap.fromTo(ct, { scale: 0.9, transformOrigin: "0% 50%" }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".contact", start: "top 90%", end: "top 30%", scrub: true } });
 
     // Footer curtain parallax
     if (footer && getComputedStyle(footer).position === "fixed") {
@@ -476,13 +508,31 @@
     }
   }
 
+  // Marquee speeds up and leans with scroll velocity
   function marquee() {
     $$(".js-marquee").forEach(row => {
       const track = $(".marquee__track", row);
       const copies = Math.max(2, Math.ceil((innerWidth * 2) / track.offsetWidth));
       for (let i = 1; i < copies; i++) row.appendChild(track.cloneNode(true));
       if (reduce) return;
-      gsap.to(row, { xPercent: -100 / copies, duration: 22, ease: "none", repeat: -1 });
+      const tw = gsap.to(row, { xPercent: -100 / copies, duration: 24, ease: "none", repeat: -1 });
+      const skew = gsap.quickTo(row, "skewX", { duration: 0.5, ease: "power3" });
+      gsap.ticker.add(() => {
+        const v = vel.v; vel.v *= 0.9;
+        tw.timeScale(gsap.utils.interpolate(tw.timeScale(), (v < 0 ? -1 : 1) * (1 + Math.min(Math.abs(v) / 250, 6)), 0.08));
+        skew(gsap.utils.clamp(-6, 6, v / -350));
+      });
+    });
+  }
+
+  // Magnetic buttons (mouse only; the label moves with its button so nothing is covered)
+  function magnetic() {
+    if (reduce || !fine) return;
+    $$(".btn--solid, .t-arrow, .socials a").forEach(el => {
+      const k = el.classList.contains("t-arrow") || el.closest(".socials") ? 0.35 : 0.2;
+      const xTo = gsap.quickTo(el, "x", { duration: 0.5, ease: "power3" }), yTo = gsap.quickTo(el, "y", { duration: 0.5, ease: "power3" });
+      el.addEventListener("pointermove", e => { const r = el.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * k); yTo((e.clientY - r.top - r.height / 2) * k); });
+      el.addEventListener("pointerleave", () => gsap.to(el, { x: 0, y: 0, duration: 0.9, ease: "elastic.out(1, 0.4)" }));
     });
   }
 
@@ -491,6 +541,7 @@
      ======================================================= */
   services();
   testimonials();
+  magnetic();
   showreel();
   contactForm();
   const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();

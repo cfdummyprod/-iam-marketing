@@ -451,7 +451,7 @@
     });
     const fade = (sel, opts = {}) => $$(sel).forEach(el =>
       gsap.from(el, { opacity: 0, y: 28, duration: 0.9, ease: "power3.out", ...opts, scrollTrigger: { trigger: el, start: "top 92%" } }));
-    fade(".section-head__aside, .band, .about__copy, .numbers__case-title, .contact__panel, .cs-block, .cs-images img");
+    fade(".section-head__aside, .band, .about__copy, .contact__panel, .cs-block, .cs-images img");
     const batch = (sel, opts = {}) => ScrollTrigger.batch(sel, {
       start: "top 92%", once: true,
       onEnter: els => gsap.fromTo(els, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: M.out, overwrite: true, ...opts })

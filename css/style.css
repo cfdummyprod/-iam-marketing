@@ -242,16 +242,12 @@ html.menu-open .header { background: var(--ink); color: var(--yellow); border-bo
 .stat + .stat { border-left: 1px solid var(--line); padding-left: 20px; }
 .stat__n { font-size: clamp(2.5rem, 1.6rem + 3vw, 4.5rem); white-space: nowrap; }
 .stat__l { font-size: 1rem; line-height: 1.4; color: var(--muted); }
-.numbers__case { margin-top: clamp(40px, 5vw, 64px); }
-.numbers__case-title { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 16px; font-weight: 500; }
-.numbers__grid--small .stat__n { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 3rem); }
 @media (max-width: 800px) {
   .numbers__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat:nth-child(3) { border-left: 0; padding-left: 0; }
   .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
   .stat { padding-bottom: 24px; }
   .stat__n { font-size: clamp(1.9rem, 8vw, 3rem); }
-  .numbers__grid--small .stat__n { font-size: clamp(1.6rem, 7vw, 2.4rem); }
 }
 
 /* ---------- Services: four comparable cards; accordion on mobile ---------- */

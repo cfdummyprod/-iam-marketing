@@ -77,7 +77,7 @@
     wrap.innerHTML = P.map(p => {
       const [n, l] = p.results[0];
       return `<a class="card" href="project.html#${esc(p.slug)}" data-title="${esc(p.name)}">
-        <div class="card__media"><img src="${esc(p.cover)}" width="1600" height="1200" alt="" loading="lazy" decoding="async"></div>
+        <div class="card__media"><img src="${esc(p.cover)}" width="1600" height="1200" alt="" loading="lazy" decoding="async"><span class="card__view" aria-hidden="true">↗</span></div>
         <div class="card__meta label"><span>${esc(p.category)}</span><span>${esc(p.year)}</span></div>
         <h3 class="card__title">${esc(p.name)}</h3>
         <p class="card__result"><strong>${esc(n)}</strong>${esc(l)}</p>
@@ -492,9 +492,10 @@
 
     // Image covers: wipe up and settle
     $$(".card__media, .cs-images img, .member img").forEach(m => {
-      gsap.fromTo(m, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: M.out, scrollTrigger: { trigger: m, start: "top 90%" } });
+      // clearProps hands the image back to CSS afterwards so the hover zoom works
+      gsap.fromTo(m, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: M.out, clearProps: "clipPath", scrollTrigger: { trigger: m, start: "top 90%" } });
       const img = m.tagName === "IMG" ? null : $("img", m);
-      if (img) gsap.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.6, ease: M.out, scrollTrigger: { trigger: m, start: "top 90%" } });
+      if (img) gsap.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.6, ease: M.out, clearProps: "transform", scrollTrigger: { trigger: m, start: "top 90%" } });
     });
 
     // Step numbers rise, contact headline grows as it arrives
@@ -525,6 +526,22 @@
     });
   }
 
+  // Work cards: slight 3D tilt that follows the mouse
+  function cardTilt() {
+    if (reduce || !fine) return;
+    $$(".card").forEach(card => {
+      const media = $(".card__media", card);
+      gsap.set(media, { transformPerspective: 900 });
+      const rx = gsap.quickTo(media, "rotationX", { duration: 0.6, ease: "power3" }), ry = gsap.quickTo(media, "rotationY", { duration: 0.6, ease: "power3" });
+      card.addEventListener("pointermove", e => {
+        const r = media.getBoundingClientRect();
+        ry(((e.clientX - r.left) / r.width - 0.5) * 8);
+        rx(((e.clientY - r.top) / r.height - 0.5) * -6);
+      });
+      card.addEventListener("pointerleave", () => { rx(0); ry(0); });
+    });
+  }
+
   // Magnetic buttons (mouse only; the label moves with its button so nothing is covered)
   function magnetic() {
     if (reduce || !fine) return;
@@ -542,6 +559,7 @@
   services();
   testimonials();
   magnetic();
+  cardTilt();
   showreel();
   contactForm();
   const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();

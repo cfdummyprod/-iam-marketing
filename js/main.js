@@ -475,7 +475,7 @@
       start: "top 92%", once: true,
       onEnter: els => gsap.fromTo(els, { opacity: 0, y: Y }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: M.out, overwrite: "auto", ...opts })
     });
-    batch(".card"); batch(".service"); batch(".step"); batch(".member"); batch(".clients__grid li", { duration: 0.6, stagger: 0.04 }); batch(".stat"); batch(".t-card", { stagger: 0.07 });
+    batch(".card"); batch(".service"); batch(".step"); batch(".clients__grid li", { duration: 0.6, stagger: 0.04 }); batch(".stat"); batch(".t-card", { stagger: 0.07 });
 
     // Counters (real values stay in the HTML; this replays them once visible)
     $$(".js-counter").forEach(el => {
@@ -491,7 +491,7 @@
     $$(".stat").forEach((st, i) => gsap.fromTo(st, { "--bar-w": "0px" }, { "--bar-w": "48px", duration: 0.9, delay: (i % 4) * 0.1, ease: M.ease, scrollTrigger: { trigger: st, start: "top 90%" } }));
 
     // Image covers: wipe up and settle
-    $$(".card__media, .cs-images img, .member img").forEach(m => {
+    $$(".card__media, .cs-images img").forEach(m => {
       // clearProps hands the image back to CSS afterwards so the hover zoom works
       gsap.fromTo(m, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: M.out, clearProps: "clipPath", scrollTrigger: { trigger: m, start: "top 90%" } });
       const img = m.tagName === "IMG" ? null : $("img", m);

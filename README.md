@@ -10,7 +10,7 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 | File | What it is |
 |---|---|
-| `index.html` | Home: hero + proof strip, showreel (hidden until a video is set), work, numbers, services, trusted by, testimonials, about/team, how we start, contact form, footer |
+| `index.html` | Home: hero + proof strip, showreel (hidden until a video is set), work, numbers, services, trusted by, testimonials, about, how we start, contact form, footer |
 | `project.html` | Case-study template (brief / work / result), filled from `js/content.js` via `project.html#<slug>` |
 | `js/config.js` | **All settings:** email, WhatsApp, form endpoint, showreel video, social links |
 | `js/content.js` | The six projects (cards + case studies) |
@@ -34,12 +34,11 @@ python3 -m http.server 8000   # then open http://localhost:8000
 | `assets/placeholders/work-<slug>.svg` (6 files) | 1600×1200 (4:3) | Work cards + case-study covers |
 | `assets/placeholders/gallery-wide.svg` | 1600×800 | Case-study gallery, first image |
 | `assets/placeholders/gallery-portrait-1.svg`, `-2.svg` | 1200×1500 | Case-study gallery |
-| `assets/placeholders/team-portrait.svg` (×4) | 800×800 or larger, square | About / team |
 | `assets/placeholders/showreel-poster.svg` | 1920×1080 | Showreel poster |
 | Client logos (optional) | ~200×80, SVG | Trusted-by grid (instructions in an HTML comment there) |
 | `assets/og-image.png` | 1200×630 | Social share image (final design; replace if you like) |
 
-Drop real images in `assets/`, then change the paths in `js/content.js` (projects) or `index.html` (team).
+Drop real images in `assets/`, then change the paths in `js/content.js` (projects) or `index.html`. Client logos are in `assets/clients/`.
 
 ## Still sample content
 

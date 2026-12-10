@@ -296,16 +296,24 @@ html.menu-open .header { background: var(--ink); color: var(--yellow); border-bo
   .service__body { padding-top: 0; }
 }
 
-/* ---------- Clients ---------- */
-.clients__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-.clients__grid li { position: relative; display: grid; place-content: center; justify-items: center; gap: 6px; min-height: clamp(96px, 9vw, 132px); padding: 16px; text-align: center; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); isolation: isolate; overflow: hidden; }
-.clients__grid li::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--yellow); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .5s var(--ease); }
-.clients__grid li:hover::before, .clients__grid li.is-yellow::before { transform: scaleY(1); }
-.client { font: 800 clamp(1.05rem, .9rem + .7vw, 1.5rem)/1.1 var(--f-display); letter-spacing: -.02em; }
-.client--serif { font-family: var(--f-serif); font-style: italic; font-weight: 700; font-size: clamp(1.3rem, 1.1rem + .9vw, 1.9rem); }
-.client__cat { font-size: 13px; color: var(--muted); }
-.client-logo { max-width: 160px; max-height: 56px; width: auto; }
-@media (max-width: 800px) { .clients__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* ---------- Clients: logo wall ---------- */
+.clients__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.clients__grid li { position: relative; display: grid; place-items: center; align-content: center; gap: 4px; min-height: clamp(96px, 8.4vw, 128px); padding: 14px; text-align: center; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.client-logo { --k: 1; width: calc(var(--w) * var(--k)); height: auto; max-width: 100%; object-fit: contain; transition: transform .5s var(--ease), filter .5s, opacity .5s; }
+.clients__more { background: var(--yellow); color: var(--ink); }
+.client { font: 800 clamp(1.4rem, 1.1rem + 1vw, 2rem)/1 var(--f-display); letter-spacing: -.03em; }
+.client__cat { font-size: 13px; }
+@media (hover: hover) and (pointer: fine) {
+  .client-logo { filter: grayscale(1); opacity: .72; }
+  .clients__grid li:hover .client-logo { filter: none; opacity: 1; transform: scale(1.07); }
+}
+@media (max-width: 1180px) { .client-logo { --k: .85; } }
+@media (max-width: 800px) {
+  .clients__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .clients__grid li { min-height: 84px; padding: 10px; }
+  .client-logo { --k: .72; }
+  .clients__more { display: none !important; }
+}
 
 /* ---------- Testimonials: swipe, arrows, dots, keyboard ---------- */
 .t-controls { display: flex; align-items: center; gap: 8px; }
@@ -327,18 +335,13 @@ html.menu-open .header { background: var(--ink); color: var(--yellow); border-bo
 .t-who strong { display: block; font-weight: 600; }
 @media (max-width: 640px) { .testimonials .section-head { align-items: flex-start; } }
 
-/* ---------- About / team ---------- */
+/* ---------- About ---------- */
 .about__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px clamp(32px, 6vw, 96px); align-items: end; }
 .about__grid .label + .h2 { margin-top: 14px; }
 .about__copy { display: grid; gap: 16px; max-width: 56ch; color: var(--muted); }
 .about__lead { font: 600 var(--fs-lead)/1.35 var(--f-display); letter-spacing: -.02em; color: var(--fg); }
-.team { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); margin-top: clamp(40px, 5vw, 64px); }
-.member img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: var(--tab-r); background: #EEE; }
-.member__name { margin-top: 14px; font: 700 1.05rem/1.3 var(--f-display); letter-spacing: -.01em; }
-.member__role { font-size: .95rem; color: var(--muted); }
 @media (max-width: 800px) {
   .about__grid { grid-template-columns: minmax(0, 1fr); }
-  .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ---------- How we start ---------- */

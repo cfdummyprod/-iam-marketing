@@ -248,6 +248,23 @@
     items.forEach(d => d.addEventListener("toggle", () => ScrollTrigger.refresh()));
     mobile.addEventListener("change", set);
     set();
+    // Desktop: horizontal scroll with arrows and a progress bar
+    const vp = $(".js-svc"), prev = $(".js-svc-prev"), next = $(".js-svc-next"), bar = $(".js-svc-bar");
+    if (!vp || !prev) return;
+    const step = () => items[1].offsetLeft - items[0].offsetLeft;
+    const update = () => {
+      const max = vp.scrollWidth - vp.clientWidth;
+      prev.disabled = vp.scrollLeft <= 2;
+      next.disabled = vp.scrollLeft >= max - 2;
+      const w = vp.clientWidth / vp.scrollWidth;
+      bar.style.setProperty("--w", `${w * 100}%`);
+      bar.style.setProperty("--x", `${max > 0 ? (vp.scrollLeft / max) * (1 / w - 1) * 100 : 0}%`);
+    };
+    prev.addEventListener("click", () => vp.scrollBy({ left: -step(), behavior: reduce ? "auto" : "smooth" }));
+    next.addEventListener("click", () => vp.scrollBy({ left: step(), behavior: reduce ? "auto" : "smooth" }));
+    vp.addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    update();
   }
 
   /* ---------- Testimonials: swipe (native), arrows, dots, keyboard ---------- */

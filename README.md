@@ -10,10 +10,10 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 | File | What it is |
 |---|---|
-| `index.html` | Home: hero + proof strip, showreel (hidden until a video is set), work, numbers, services, trusted by, testimonials, about, how we start, contact form, footer |
+| `index.html` | Home: hero, showreel (hidden until a video is set), work, numbers, services, trusted by, testimonials, about, how we start, contact form, footer |
 | `project.html` | Case-study template (brief / work / result), filled from `js/content.js` via `project.html#<slug>` |
 | `js/config.js` | **All settings:** email, WhatsApp, form endpoint, showreel video, social links |
-| `js/content.js` | The six projects (cards + case studies) |
+| `js/content.js` | The four case studies (cards + case-study pages): Jan Suraaj, Casagrand, Coverfox, Quiclo |
 | `js/main.js` | Interactions and motion. Motion is switched off for `prefers-reduced-motion` |
 | `css/style.css` | All styling. Type scale and colours are at the top under `:root` |
 
@@ -31,17 +31,12 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 | File | Size | Used in |
 |---|---|---|
-| `assets/placeholders/work-<slug>.svg` (6 files) | 1600×1200 (4:3) | Work cards + case-study covers |
-| `assets/placeholders/gallery-wide.svg` | 1600×800 | Case-study gallery, first image |
-| `assets/placeholders/gallery-portrait-1.svg`, `-2.svg` | 1200×1500 | Case-study gallery |
 | `assets/placeholders/showreel-poster.svg` | 1920×1080 | Showreel poster |
-| Client logos (optional) | ~200×80, SVG | Trusted-by grid (instructions in an HTML comment there) |
 | `assets/og-image.png` | 1200×630 | Social share image (final design; replace if you like) |
 
-Drop real images in `assets/`, then change the paths in `js/content.js` (projects) or `index.html`. Client logos are in `assets/clients/`.
+Case-study covers, creatives and charts are in `assets/work/<slug>/` (covers are 1600×1200). Client logos are in `assets/clients/`.
 
 ## Still sample content
 
-- Projects 2–6 in `js/content.js` (Northwind Coffee, Pulse Fitness, Atlas Finance, Maison Lune, Kiln & Co.) and the five testimonials are sample copy. Jan Suraaj, the numbers and the client names are real (from surjithkumar.live).
-- Team names/roles are placeholders ("Name Surname").
+- The five testimonials are sample copy. The case studies come from the I AM Marketing case-study decks; the numbers section is from surjithkumar.live.
 - Check promises in the copy: "we reply within one working day", the three "How we start" steps.

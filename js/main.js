@@ -78,7 +78,7 @@
       const [n, l] = p.results[0];
       return `<a class="card" href="project.html#${esc(p.slug)}" data-title="${esc(p.name)}">
         <div class="card__media"><img src="${esc(p.cover)}" width="1600" height="1200" alt="" loading="lazy" decoding="async"><span class="card__view" aria-hidden="true">↗</span></div>
-        <div class="card__meta label"><span>${esc(p.category)}</span><span>${esc(p.year)}</span></div>
+        <div class="card__meta label"><span>${esc(p.category)}</span><span>${esc(p.period || "")}</span></div>
         <h3 class="card__title">${esc(p.name)}</h3>
         <p class="card__result"><strong>${esc(n)}</strong>${esc(l)}</p>
         <span class="card__more label">View case study <span aria-hidden="true">→</span></span>
@@ -92,21 +92,28 @@
     const i = Math.max(0, P.findIndex(p => p.slug === slug));
     const p = P[i], next = P[(i + 1) % P.length];
     document.title = `${p.name} — Case study — I am Marketing`;
-    $(".js-cs-cat").textContent = `${p.category} · ${p.year}`;
+    $(".js-cs-cat").textContent = [p.category, p.period].filter(Boolean).join(" · ");
     $(".js-cs-title").textContent = p.name;
     $(".js-cs-summary").textContent = p.summary;
-    $(".js-cs-meta").innerHTML = [["Client", p.name], ["Year", p.year], ["Category", p.category], ["Services", p.services.join(", ")]]
-      .map(([k, v]) => `<div><dt class="label">${k}</dt><dd>${esc(v)}</dd></div>`).join("");
+    $(".js-cs-meta").innerHTML = [["Client", p.name], ["Market", p.place], ["Period", p.period], ["Channels", (p.services || []).join(", ")]]
+      .filter(([, v]) => v).map(([k, v]) => `<div><dt class="label">${k}</dt><dd>${esc(v)}</dd></div>`).join("");
     const cover = $(".js-cs-cover");
-    cover.src = p.cover; cover.alt = `${p.name}: project cover`;
+    cover.src = p.cover; cover.alt = `${p.name}: case study cover`;
+    $(".js-cs-brief-label").textContent = `(01) ${p.briefLabel || "The brief"}`;
     $(".js-cs-brief").textContent = p.brief;
     $(".js-cs-work").textContent = p.work;
-    const sizes = [[1600, 800], [1200, 1500], [1200, 1500]];
-    $(".js-cs-images").innerHTML = (p.images || []).map((src, k) =>
-      `<img src="${esc(src)}" width="${(sizes[k] || sizes[1])[0]}" height="${(sizes[k] || sizes[1])[1]}" alt="${esc(p.name)}: project image ${k + 1}" loading="lazy" decoding="async">`).join("");
+    const steps = $(".js-cs-steps");
+    steps.style.setProperty("--cols", (p.steps || []).length === 4 ? 2 : Math.max(1, (p.steps || []).length));
+    steps.innerHTML = (p.steps || []).map(([t, d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("");
+    // Gallery: images in a row share one height (flex-grow = aspect ratio), nothing is cropped
+    $(".js-cs-images").innerHTML = (p.gallery || []).map(row => `<div class="cs-row">${row.map(([src, w, h, cap]) =>
+      `<figure style="--ar:${(w / h).toFixed(4)}"${w / h > 1.3 ? ' class="is-wide"' : ""}><img src="${esc(src)}" width="${w}" height="${h}" alt="${esc(p.name)}: ${esc(cap)}" loading="lazy" decoding="async"><figcaption>${esc(cap)}</figcaption></figure>`).join("")}</div>`).join("");
     const res = $(".js-cs-results");
-    res.style.setProperty("--n", Math.min(4, p.results.length));
+    const n = p.results.length;
+    res.style.setProperty("--n", n === 1 ? 1 : n % 3 === 0 ? 3 : Math.min(4, n));
     res.innerHTML = p.results.map(([n, l]) => `<div class="stat"><span class="display stat__n">${esc(n)}</span><span class="stat__l">${esc(l)}</span></div>`).join("");
+    $(".js-cs-outcome").textContent = p.outcome || "";
+    $(".js-cs-note").textContent = p.note || "";
     const nx = $(".js-cs-next");
     nx.href = `project.html#${next.slug}`;
     nx.dataset.title = next.name;
@@ -435,7 +442,9 @@
     const mark = $(".hero__title .serif");
     if (reduce) {
       // Gentle fades only: nothing moves
-      gsap.from([title, ".hero__eyebrow", ".hero__lede", ".hero__ctas", ".hero__sun", ".js-cs-cat", ".js-cs-summary", ".cs-cover"].filter(x => x && (typeof x !== "string" || $(x))), { opacity: 0, duration: 0.8, stagger: 0.08 });
+      // Resolve everything to elements first (a mixed element/selector array leaves some stuck at 0)
+      const els = [title, ...$$(".hero__eyebrow, .hero__lede, .hero__ctas, .hero__sun, .js-cs-cat, .js-cs-summary, .cs-cover")].filter(Boolean);
+      gsap.fromTo(els, { opacity: 0 }, { opacity: 1, duration: 0.8, stagger: 0.08, clearProps: "opacity" });
       return;
     }
     const tl = gsap.timeline();

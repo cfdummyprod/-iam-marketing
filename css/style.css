@@ -168,7 +168,6 @@ html.menu-open .header { background: var(--ink); color: var(--yellow); border-bo
 .hero__sun-ring text { font: 600 10.5px var(--f-body); letter-spacing: .2em; text-transform: uppercase; fill: var(--ink); }
 .hero__sun-mark { width: 44%; height: auto; aspect-ratio: 1020/565; color: var(--ink); }
 @keyframes spin { to { transform: rotate(360deg); } }
-.hero__eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: clamp(20px, 3vw, 36px); color: var(--muted); }
 .dot { width: 10px; height: 10px; flex: none; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 1.5px var(--ink); animation: pulse 1.8s infinite; }
 @keyframes pulse { 50% { opacity: .3; } }
 .hero__title { font-size: var(--fs-hero); line-height: .98; max-width: 11.5em; }
@@ -183,11 +182,9 @@ html.menu-open .header { background: var(--ink); color: var(--yellow); border-bo
 .proof__result strong { font: 700 22px/1 var(--f-display); letter-spacing: -.03em; }
 @media (max-width: 900px) {
   .hero__sun { top: calc(var(--header-h) + 16px); right: var(--gutter); width: 104px; }
+  .hero__title { margin-top: 84px; }
   .hero__sun-mark { width: 50%; }
-  .hero__eyebrow .hide-sm { display: none; }
   .hero__sun-ring text { font-size: 13px; letter-spacing: .12em; }
-  .hero__eyebrow { max-width: calc(100% - 120px); align-items: flex-start; }
-  .hero__eyebrow .dot { margin-top: 4px; }
   .hero__title .line { display: inline; }
   .hero__title .line::after { content: " "; }
   .hero__ctas .btn { flex: 1 1 100%; white-space: nowrap; }

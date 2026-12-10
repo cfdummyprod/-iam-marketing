@@ -443,7 +443,7 @@
     if (reduce) {
       // Gentle fades only: nothing moves
       // Resolve everything to elements first (a mixed element/selector array leaves some stuck at 0)
-      const els = [title, ...$$(".hero__eyebrow, .hero__lede, .hero__ctas, .hero__sun, .js-cs-cat, .js-cs-summary, .cs-cover")].filter(Boolean);
+      const els = [title, ...$$(".hero__lede, .hero__ctas, .hero__sun, .js-cs-cat, .js-cs-summary, .cs-cover")].filter(Boolean);
       gsap.fromTo(els, { opacity: 0 }, { opacity: 1, duration: 0.8, stagger: 0.08, clearProps: "opacity" });
       return;
     }
@@ -453,7 +453,7 @@
       tl.from(split.lines, { yPercent: 110, duration: M.reveal, stagger: M.stagger, ease: M.out }, 0);
     }
     if (mark) tl.fromTo(mark, { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: 0.9, ease: M.ease }, 0.75);
-    tl.from(".hero__eyebrow, .js-cs-cat, .cs-back", { opacity: 0, y: 14, duration: 0.7 }, 0.15)
+    tl.from(".js-cs-cat, .cs-back", { opacity: 0, y: 14, duration: 0.7 }, 0.15)
       .from(".hero__lede, .js-cs-summary", { opacity: 0, y: 18, duration: 0.8 }, 0.4)
       .from(".hero__ctas .btn, .js-cs-meta > div", { opacity: 0, y: 18, duration: 0.8, stagger: 0.07 }, 0.5)
       .from(".cs-cover", { clipPath: "inset(100% 0% 0% 0%)", duration: 1.2, ease: M.out }, 0.4)

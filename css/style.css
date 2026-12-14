@@ -119,9 +119,10 @@ html.is-entering .transition { clip-path: inset(0); }
 /* ---------- Header (always visible) ---------- */
 .header { position: fixed; top: 0; left: 0; right: 0; z-index: 500; height: var(--header-h); display: flex; align-items: center; gap: 24px; padding: 0 var(--gutter); color: var(--fg); background: var(--bg); border-bottom: 1px solid var(--line); transition: color .4s var(--ease), background-color .4s var(--ease), border-color .4s var(--ease); }
 .header.is-top { background: transparent; border-bottom-color: transparent; }
-.lockup { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: currentColor; }
-.lockup__mark { width: 58px; height: 32px; }
-.lockup__word { font: 600 12px/1 var(--f-display); letter-spacing: .26em; text-transform: uppercase; padding: 6px 0 6px 12px; border-left: 1.5px solid currentColor; }
+.logo-badge { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 3px; padding: 6px 10px 6px; background: var(--yellow); color: var(--ink); border-radius: 6px 16px 6px 6px; transition: transform .4s var(--ease); }
+.logo-badge:hover { transform: translateY(-2px) rotate(-1.5deg); }
+.logo-badge svg { width: 70px; height: 39px; }
+.logo-badge span { font: 600 8px/1 var(--f-display); letter-spacing: .3em; text-transform: uppercase; margin-right: -.3em; }
 .header__nav { margin-left: auto; display: flex; gap: clamp(18px, 2.4vw, 36px); }
 .nav-link { position: relative; display: inline-flex; align-items: center; min-height: 44px; font: 500 13px/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; }
 .nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease); }
@@ -137,7 +138,9 @@ html.menu-open .header { background: var(--ink); color: var(--yellow); border-bo
   :root { --header-h: 60px; }
   .header__nav, .header__cta { display: none; }
   .header__burger { display: block; }
-  .lockup__mark { width: 50px; height: 28px; }
+  .logo-badge { padding: 5px 9px; }
+  .logo-badge svg { width: 60px; height: 33px; }
+  .logo-badge span { font-size: 7px; }
 }
 
 /* Mobile menu */
@@ -303,22 +306,20 @@ html.menu-open .header { background: var(--ink); color: var(--yellow); border-bo
 }
 
 /* ---------- Clients: logo wall ---------- */
-.clients__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-.clients__grid li { position: relative; display: grid; place-items: center; align-content: center; gap: 4px; min-height: clamp(96px, 8.4vw, 128px); padding: 14px; text-align: center; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.client-logo { --k: 1; width: calc(var(--w) * var(--k)); height: auto; max-width: 100%; object-fit: contain; transition: transform .5s var(--ease), filter .5s, opacity .5s; }
-.clients__more { background: var(--yellow); color: var(--ink); }
+.clients__grid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.clients__grid li { position: relative; display: grid; place-items: center; align-content: center; gap: 4px; min-height: clamp(84px, 7vw, 108px); padding: 12px; text-align: center; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.client-logo { --k: .78; width: calc(var(--w) * var(--k)); height: auto; max-width: 100%; object-fit: contain; transition: transform .5s var(--ease), filter .5s, opacity .5s; }
 .client { font: 700 clamp(1.4rem, 1.1rem + 1vw, 2rem)/1 var(--f-display); letter-spacing: -.03em; }
 .client__cat { font-size: 13px; }
 @media (hover: hover) and (pointer: fine) {
   .client-logo { filter: grayscale(1); opacity: .72; }
   .clients__grid li:hover .client-logo { filter: none; opacity: 1; transform: scale(1.07); }
 }
-@media (max-width: 1180px) { .client-logo { --k: .85; } }
+/* 27 logos: 9 × 3 on desktop, 3 × 9 below */
+@media (max-width: 1180px) { .clients__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .client-logo { --k: .85; } }
 @media (max-width: 800px) {
-  .clients__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .clients__grid li { min-height: 84px; padding: 10px; }
   .client-logo { --k: .72; }
-  .clients__more { display: none !important; }
 }
 
 /* ---------- Testimonials: swipe, arrows, dots, keyboard ---------- */

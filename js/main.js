@@ -352,13 +352,14 @@
     form.addEventListener("input", e => { if (tried || e.target.getAttribute("aria-invalid") === "true") check(e.target); });
     form.addEventListener("focusout", e => { if (e.target.value) check(e.target); });
 
-    const finish = (name, viaMail) => {
+    const finish = name => {
       $(".js-done-title").textContent = `Thank you, ${name.split(" ")[0]}.`;
-      $(".js-done-text").innerHTML = viaMail
-        ? `Your email app should now be open with your message filled in. Just press send. Nothing opened? Write to <a href="mailto:${esc(email)}"><u>${esc(email)}</u></a>.`
-        : "Your enquiry is with us. We reply within one working day.";
+      $(".js-done-text").textContent = "Your enquiry is with us. We reply within one working day.";
       form.hidden = true; done.hidden = false; done.focus();
       ScrollTrigger.refresh();
+    };
+    const failed = () => {
+      status.innerHTML = `Sorry, that didn’t send. Please try again or email <a href="mailto:${esc(email)}"><u>${esc(email)}</u></a>.`;
     };
 
     form.addEventListener("submit", async e => {
@@ -369,22 +370,19 @@
       if (bad.length) { bad[0].focus(); return; }
       const data = Object.fromEntries(new FormData(form));
       if (data.website) return; // bot trap
-      delete data.website;
+      if (!C.sheetsEndpoint) { failed(); return; }
 
-      if (C.formEndpoint) {
-        submit.disabled = true; submitText.textContent = "Sending…";
-        try {
-          const r = await fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
-          if (!r.ok) throw new Error(r.status);
-          finish(data.name, false);
-        } catch (err) {
-          status.innerHTML = `Sorry, that didn’t send. Please email <a href="mailto:${esc(email)}"><u>${esc(email)}</u></a>.`;
-        } finally { submit.disabled = false; submitText.textContent = "Send enquiry"; }
-      } else {
-        const lines = [`Name: ${data.name}`, `Company: ${data.company || "-"}`, `Email / phone: ${data.contact}`, `Monthly budget: ${data.budget}`, "", "Goal:", data.goal];
-        location.href = `mailto:${email}?subject=${encodeURIComponent("New project enquiry from " + data.name)}&body=${encodeURIComponent(lines.join("\n"))}`;
-        finish(data.name, true);
-      }
+      submit.disabled = true; submitText.textContent = "Sending…";
+      try {
+        // Sent as a plain form post: Google Apps Script accepts it without a CORS preflight.
+        const body = new URLSearchParams({ ...data, page: location.href });
+        const r = await fetch(C.sheetsEndpoint, { method: "POST", body });
+        const res = await r.json();
+        if (!res.ok) throw new Error(res.error || "not saved");
+        finish(data.name);
+      } catch (err) {
+        failed();
+      } finally { submit.disabled = false; submitText.textContent = "Send enquiry"; }
     });
     $(".js-form-again").addEventListener("click", () => {
       form.reset(); tried = false;

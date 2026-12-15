@@ -11,9 +11,9 @@ window.IAM_CONFIG = {
   whatsapp: "",
   whatsappMessage: "Hi I am Marketing, I'd like to talk about a project.",
 
-  // TODO (optional): a form service URL that accepts JSON POSTs (Formspree, Getform, Basin…).
-  // While empty, the contact form opens the visitor's email app with their message filled in.
-  formEndpoint: "",
+  // Google Apps Script web app that saves each enquiry as a row in the leads Google Sheet.
+  // Setup steps are at the top of integrations/google-sheets.gs. Ends in /exec.
+  sheetsEndpoint: "",
 
   showreel: {
     // TODO: YouTube, Vimeo or .mp4 URL. While empty, the showreel block is not shown.

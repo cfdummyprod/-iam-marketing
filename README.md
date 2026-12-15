@@ -50,4 +50,4 @@ Case-study covers, creatives and charts are in `assets/work/<slug>/` (covers are
 ## Still sample content
 
 - The five testimonials are sample copy. The case studies come from the I AM Marketing case-study decks; the numbers section is from surjithkumar.live.
-- Check promises in the copy: "we reply within one working day", the three "How we start" steps.
+- Check promises in the copy: "we reply as soon as possible", the three "How we start" steps.

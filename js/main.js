@@ -354,7 +354,7 @@
 
     const finish = name => {
       $(".js-done-title").textContent = `Thank you, ${name.split(" ")[0]}.`;
-      $(".js-done-text").textContent = "Your enquiry is with us. We reply within one working day.";
+      $(".js-done-text").textContent = "Your enquiry is with us. We reply as soon as possible.";
       form.hidden = true; done.hidden = false; done.focus();
       ScrollTrigger.refresh();
     };

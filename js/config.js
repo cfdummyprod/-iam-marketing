@@ -13,7 +13,7 @@ window.IAM_CONFIG = {
 
   // Google Apps Script web app that saves each enquiry as a row in the leads Google Sheet.
   // Setup steps are at the top of integrations/google-sheets.gs. Ends in /exec.
-  sheetsEndpoint: "",
+  sheetsEndpoint: "https://script.google.com/macros/s/AKfycbwfcmGpc1Wm3qPg_KtTzW1Mp_kcorB-8dfNyuxXwdIhwzkOfZdC9MLHVrdTVh4guBnn2A/exec",
 
   showreel: {
     // TODO: YouTube, Vimeo or .mp4 URL. While empty, the showreel block is not shown.

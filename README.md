@@ -29,7 +29,7 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 ## Contact form → Google Sheet
 
-Each enquiry is saved as a new row: Sr. No., date & time (IST), name, company, email or phone, monthly budget, goal and the page it came from.
+Each enquiry is saved as a new row under the header: Sr.No, Name, Company, Email / Phone, Monthly Budget, What do You Want to Achieve.
 
 1. Open the leads sheet → **Extensions → Apps Script**.
 2. Delete what's in `Code.gs`, paste all of `integrations/google-sheets.gs`, and save.

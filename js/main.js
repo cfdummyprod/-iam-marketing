@@ -375,7 +375,7 @@
       submit.disabled = true; submitText.textContent = "Sending…";
       try {
         // Sent as a plain form post: Google Apps Script accepts it without a CORS preflight.
-        const body = new URLSearchParams({ ...data, page: location.href });
+        const body = new URLSearchParams(data);
         const r = await fetch(C.sheetsEndpoint, { method: "POST", body });
         const res = await r.json();
         if (!res.ok) throw new Error(res.error || "not saved");

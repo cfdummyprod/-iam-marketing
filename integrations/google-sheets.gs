@@ -7,11 +7,12 @@
  *   Who has access: Anyone
  * Copy the Web app URL (ends in /exec) into js/config.js → sheetsEndpoint.
  *
- * Every enquiry becomes one row. The header row and Sr. No. are added automatically.
+ * Every enquiry becomes one row below the header, with Sr.No counting up from 1.
+ * If row 1 is empty, the header row is added automatically.
  */
 
 const SHEET_NAME = "";   // "" = first tab of the spreadsheet. Or put a tab name, e.g. "Leads".
-const HEADERS = ["Sr. No.", "Date & time (IST)", "Name", "Company", "Email or phone", "Monthly budget", "What they want to achieve", "Page"];
+const HEADERS = ["Sr.No", "Name", "Company", "Email / Phone", "Monthly Budget", "What do You Want to Achieve"];
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
@@ -35,15 +36,13 @@ function doPost(e) {
     }
 
     const srNo = sheet.getLastRow();  // row 1 is the header, so the first enquiry is 1
-    const when = Utilities.formatDate(new Date(), "Asia/Kolkata", "dd MMM yyyy, hh:mm a");
-
     sheet.appendRow([
-      srNo, when, name,
+      srNo,
+      name,
       clean(p.company, 160),
       contact,
       clean(p.budget, 60),
-      goal,
-      clean(p.page, 300)
+      goal
     ]);
     return reply({ ok: true, srNo: srNo });
   } finally {
